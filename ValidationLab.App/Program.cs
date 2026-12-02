@@ -1,3 +1,29 @@
 ﻿using ValidationLab.App;
 
-MemberRegistration.Run();
+while (true)
+{
+    Console.WriteLine("\n--- Validation Lab ---");
+    Console.WriteLine("1. Medlemsregistrering");
+    Console.WriteLine("2. Skapa konto");
+    Console.WriteLine("0. Avsluta");
+
+    Console.Write("Välj övning: ");
+
+    switch (Console.ReadLine())
+    {
+        case "1":
+            MemberRegistration.Run();
+            break;
+
+        case "2":
+            AccountRegistration.Run();
+            break;
+
+        case "0":
+            return;
+
+        default:
+            Console.WriteLine("Ogiltigt val.");
+            break;
+    }
+}
