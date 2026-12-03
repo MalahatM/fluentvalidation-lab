@@ -1,84 +1,211 @@
 # FluentValidation Lab
 
-A .NET project demonstrating input validation using
-FluentValidation, C#, and xUnit.
+[![CI](https://github.com/MalahatM/fluentvalidation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/MalahatM/fluentvalidation-lab/actions/workflows/ci.yml)
+
+A C# and .NET project demonstrating input validation, reusable validation rules, object-oriented programming, and automated testing using FluentValidation and xUnit.
+
+## Technologies
+
+- C#
+- .NET
+- FluentValidation
+- xUnit
+- LINQ
+- System.Text.Json
+- Git and GitHub
+
+## Exercises
+
+| Exercise | What it shows |
+|---|---|
+| 1. Member registration | Built-in rules, custom messages, Regex |
+| 2. Create account | Must, Cascade, comparing properties |
+| 3. Swedish personnummer | Luhn algorithm, reusable rule extension |
+| 4. Web shop order | Nested objects, collections, conditions |
+| 5. Library validation | ValidateAndThrow, inheritance, tests |
+
+## Project Structure
+
+- **ValidationLab.Core** – Models, validators, and business logic.
+- **ValidationLab.App** – Console application, user input, menus, and error handling.
+- **ValidationLab.Tests** – Automated unit tests using xUnit.
+
+## Exercise 1 – Member Registration
+
+- Swedish mobile phone number validation.
+- Swedish postal code validation.
+- Custom Swedish error messages.
+- Membership types using an enum.
+- Conditional validation for student members.
+- Individual field validation.
+
+## Exercise 2 – Create Account
+
+- Password complexity requirements.
+- Custom validation using Must.
+- CascadeMode.Stop.
+- Password confirmation.
+- Duplicate username validation using HashSet.
+- Hidden password input.
 
 ## Exercise 3 – Swedish Personal Identity Number
 
-In this exercise, I use the Luhn algorithm to validate Swedish personal identity numbers (personnummer).
+The Luhn algorithm is used to validate the check digit of a Swedish personal identity number.
 
 ### How the Luhn Algorithm Works
 
-1. Remove the hyphen or plus sign.
-2. Remove the first two digits if the birth year contains four digits.
-3. Multiply the first nine digits alternately by 2 and 1.
-4. If the result is greater than 9, subtract 9.
-5. Add all the results together.
-6. Calculate the check digit using the formula `(10 - (sum % 10)) % 10`.
-7. Compare the calculated check digit with the last digit of the personal identity number.
+1. Take the first nine digits.
+2. Multiply each digit alternately by 2 and 1.
+3. Subtract 9 from products greater than 9.
+4. Add the resulting values.
+5. Calculate the expected check digit.
 
 ### Example
 
-Test personal identity number: `370429-7450`
+Example number: `370429-7450`
 
-| Digit | Multiplication | Result |
-|---|---|---|
-| 3 | 3 × 2 | 6 |
-| 7 | 7 × 1 | 7 |
-| 0 | 0 × 2 | 0 |
-| 4 | 4 × 1 | 4 |
-| 2 | 2 × 2 | 4 |
-| 9 | 9 × 1 | 9 |
-| 7 | 7 × 2 | 5 |
-| 4 | 4 × 1 | 4 |
-| 5 | 5 × 2 | 1 |
+| Digits | 3 | 7 | 0 | 4 | 2 | 9 | 7 | 4 | 5 |
+|---|---|---|---|---|---|---|---|---|---|
+| Weight | 2 | 1 | 2 | 1 | 2 | 1 | 2 | 1 | 2 |
+| Result | 6 | 7 | 0 | 4 | 4 | 9 | 5 | 4 | 1 |
 
-**Total sum:** 40
+Sum = 40
 
-**Check digit:** `(10 - (40 % 10)) % 10 = 0`
+Check digit = (10 - (40 % 10)) % 10 = 0
 
-The calculated check digit matches the last digit, so the number passes the Luhn validation.
+The calculated check digit matches the last digit.
 
-### Features
+Additional features:
 
-- Personal identity number validation using the Luhn algorithm.
-- Support for multiple personal identity number formats.
-- Date validation using `DateTime.TryParseExact`.
-- Reusable FluentValidation extension method.
-- Custom validation error messages.
-- 15 xUnit tests covering valid and invalid inputs.
-
-### Privacy
-
-Test personal identity numbers are used instead of real personal identity numbers to protect personal information.
+- Date validation using DateTime.TryParseExact.
+- Support for multiple personnummer formats.
+- Reusable Personnummer extension method.
+- Validation of the plus-sign format.
 
 ## Exercise 4 – Web Shop Order
 
-This exercise demonstrates how to validate a complete web shop order using FluentValidation, nested objects, collections, and conditional validation rules.
-
-### Features
-
-- Separate models and validators for Order, Customer, Address, and OrderLine.
-- Nested object validation using `SetValidator`.
-- Collection validation using `RuleForEach`.
-- Conditional validation for company customers using `When`.
-- Custom Swedish validation error messages.
-- Clear error messages with order line numbers.
-- Maximum order value of 50,000 SEK.
-- Duplicate product detection using LINQ.
-- JSON deserialization using `System.Text.Json`.
-- Exception handling using `try-catch-finally`.
+- Nested object validation using SetValidator.
+- Collection validation using RuleForEach.
+- Conditional validation for company customers.
+- Maximum order value of SEK 50,000.
+- Duplicate product detection.
+- JSON deserialization and validation.
 
 ### JSON Test Files
 
-| File | Description |
+| File | Purpose |
 |---|---|
-| `valid-order.json` | A valid order with a total value of 13,000 SEK. |
-| `invalid-order-1.json` | Invalid customer, address, and product information. |
-| `invalid-order-2.json` | Exceeds the maximum order value and contains duplicate products. |
+| valid-order.json | Valid order |
+| invalid-order-1.json | Invalid customer and order lines |
+| invalid-order-2.json | Duplicate products and excessive order value |
 
-### Unit Testing
+## Exercise 5 – Library Validation
 
-The exercise includes 10 xUnit tests covering valid orders, nested validation, conditional rules, invalid quantities and prices, duplicate products, and order value limits.
+A small library system demonstrating validation within a layered application architecture.
 
-All 10 tests passed successfully.
+- Book and magazine validation.
+- ISBN-13 checksum validation.
+- Reusable member validation from Exercise 1.
+- Inheritance and generic validators.
+- Shared validation rules using Include.
+- Duplicate ISBN prevention.
+- Maximum of five active book loans per member.
+- Borrowing and returning books.
+- Exception handling using ValidateAndThrow and ValidationException.
+
+### ISBN-13 Validation
+
+Each digit is multiplied alternately by 1 and 3. The sum of all 13 weighted digits must be divisible by 10.
+
+### Why FluentValidation Is Installed in Core
+
+FluentValidation is installed in ValidationLab.Core because validation belongs to the business logic rather than the user interface.
+
+This keeps validation independent of the console application and allows the same rules to be reused in other applications and unit tests.
+
+The console application is responsible for collecting input and displaying validation errors.
+
+## If Statements vs FluentValidation
+
+| If Statements | FluentValidation |
+|---|---|
+| Simple for small conditions | Suitable for multiple validation rules |
+| Can become difficult to maintain | Keeps validation rules organized |
+| May lead to duplicated code | Supports reusable validators |
+| No additional dependency | Requires an external NuGet package |
+| Easy to understand initially | Requires learning the library syntax |
+
+For simple conditions, if statements can be sufficient. However, FluentValidation makes larger validation systems easier to maintain, reuse, and test.
+
+## Example Console Output
+
+```text
+Ogiltigt ISBN-13.
+ISBN finns redan i biblioteket.
+Ogiltigt publiceringsår.
+```
+
+## Automated Testing
+
+| Exercise | Tests |
+|---|---:|
+| Member registration | 4 |
+| Account registration | 8 |
+| Personnummer validation | 15 |
+| Web shop order | 10 |
+| Library validation | 16 |
+| **Total** | **53** |
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/MalahatM/fluentvalidation-lab.git
+cd fluentvalidation-lab
+```
+
+Restore dependencies:
+
+```bash
+dotnet restore
+```
+
+Build the solution:
+
+```bash
+dotnet build
+```
+
+Run the application:
+
+```bash
+dotnet run --project ValidationLab.App
+```
+
+Run all unit tests:
+
+```bash
+dotnet test
+```
+
+## Current Limitations
+
+Library records and registered usernames are stored in memory and are not persisted between application restarts. The library system was created specifically for this exercise rather than extending an earlier project.
+
+## Learning Outcomes
+
+- Input validation and business rules
+- Object-oriented programming
+- Generics and inheritance
+- Reusable validation components
+- Exception handling
+- JSON processing
+- Unit testing
+- Separation of concerns
+
+## Author
+
+Malahat Mor
+
+.NET System Development Student

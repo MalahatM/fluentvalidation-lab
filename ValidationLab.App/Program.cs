@@ -7,6 +7,7 @@ while (true)
     Console.WriteLine("2. Skapa konto");
     Console.WriteLine("3. Validera personnummer");
 	Console.WriteLine("4. Webbshopsorder");
+	Console.WriteLine("5. Bibliotekssystem");
     Console.WriteLine("0. Avsluta");
 
     Console.Write("Välj övning: ");
@@ -27,7 +28,11 @@ while (true)
 
 		case "4":
         OrderRegistration.Run();
-        break;
+            break;
+
+        case "5":
+            LibraryRegistration.Run();
+            break;
 
         case "0":
             return;
