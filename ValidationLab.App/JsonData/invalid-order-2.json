@@ -1,0 +1,24 @@
+{
+  "Customer": {
+    "Name": "Erik Svensson",
+    "Email": "erik@example.com",
+    "IsCompany": false,
+    "Address": {
+      "Street": "Testgatan 20",
+      "City": "Göteborg",
+      "PostalCode": "41296"
+    }
+  },
+  "Lines": [
+    {
+      "ProductName": "Laptop",
+      "Quantity": 3,
+      "UnitPrice": 15000
+    },
+    {
+      "ProductName": "Laptop",
+      "Quantity": 2,
+      "UnitPrice": 15000
+    }
+  ]
+}

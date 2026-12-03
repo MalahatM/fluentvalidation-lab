@@ -1,0 +1,24 @@
+{
+  "Customer": {
+    "Name": "Anna Svensson",
+    "Email": "anna@example.com",
+    "IsCompany": false,
+    "Address": {
+      "Street": "Testgatan 10",
+      "City": "Göteborg",
+      "PostalCode": "41296"
+    }
+  },
+  "Lines": [
+    {
+      "ProductName": "Laptop",
+      "Quantity": 1,
+      "UnitPrice": 12000
+    },
+    {
+      "ProductName": "Keyboard",
+      "Quantity": 2,
+      "UnitPrice": 500
+    }
+  ]
+}
